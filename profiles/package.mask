@@ -36,6 +36,7 @@
 # Xarblu <xarblu@protonmail.com> (2026-12-01)
 # Build broken, need to investigate
 =sys-kernel/cachyos-kernel-7.3.7
+=virtual/dist-kernel-7.3.7
 
 # Xarblu <xarblu@protonmail.com> (2026-11-27)
 # Mangohud release candidates
