@@ -1,0 +1,27 @@
+From 952e48b9a200af54998b599a220e6d2179eb9e4f Mon Sep 17 00:00:00 2001
+From: Xarblu <xarblu@protonmail.com>
+Date: Tue, 1 Dec 2026 00:44:13 +0100
+Subject: [PATCH] x86/cpu/amd: No literal newline in string
+
+Signed-off-by: Xarblu <xarblu@protonmail.com>
+---
+ arch/x86/kernel/cpu/amd.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/arch/x86/kernel/cpu/amd.c b/arch/x86/kernel/cpu/amd.c
+index 2efce3cd4735..3626dedbef9a 100644
+--- a/arch/x86/kernel/cpu/amd.c
++++ b/arch/x86/kernel/cpu/amd.c
+@@ -1050,8 +1050,7 @@ static const struct x86_cpu_id zen5_rdseed_microcode[] = {
+ static void init_amd_zen5(struct cpuinfo_x86 *c)
+ {
+ 	if (!x86_match_min_microcode_rev(zen5_rdseed_microcode))
+-		pr_emerg_once("RDSEED32 is broken. Please update your firmware.
+-");
++		pr_emerg_once("RDSEED32 is broken. Please update your firmware.\n");
+ 
+ 	if (cpu_has(c, X86_FEATURE_INVLPGB) &&
+ 	    !cpu_has(c, X86_FEATURE_TLBSYNC_SFW_NO))
+-- 
+2.56.1
+

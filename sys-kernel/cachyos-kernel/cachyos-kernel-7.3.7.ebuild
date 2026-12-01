@@ -46,4 +46,8 @@ case "${PV}" in
 	*) KEYWORDS="~amd64" ;;
 esac
 
+PATCHES=(
+	"${FILESDIR}/7.3.7-no-literal-newline.patch"
+)
+
 inherit cachyos-kernel-build
