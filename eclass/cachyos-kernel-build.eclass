@@ -519,6 +519,11 @@ cachy_stage_patches() {
 		# shellcheck disable=SC2086 # globs are allowed
 		rm "${target}/"${patch} || die
 	done
+
+	# finally default ebuild PATCHES array
+	for patch in "${PATCHES[@]}"; do
+		cp "${patch}" "${target}/$(( incr++ ))_${patch##*/}.patch" || die
+	done
 }
 
 # @FUNCTION: cachy_processor_opt
