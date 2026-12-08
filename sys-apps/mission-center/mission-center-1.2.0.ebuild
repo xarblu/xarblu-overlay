@@ -6,10 +6,6 @@
 
 EAPI=8
 
-# combined crates from
-# git clean -fdx
-# for i in $(fd Cargo.toml); do dir="./${i%Cargo.toml}"; pycargoebuild -f "${dir}"; done
-# cat *.ebuild | perl -n0e 'while ($_ =~ /CRATES="(.*?)"/gms) { print "$1" }' | sort -u
 CRATES="
 	adler2@2.0.1
 	ahash@0.8.12
@@ -464,17 +460,24 @@ SRC_URI="
 	${CARGO_CRATE_URIS}
 "
 S="${WORKDIR}/${PN}-v${PV}"
+
 LICENSE="GPL-3"
-# Dependent crate licenses (magpie)
+# Dependent crate licenses
 LICENSE+="
-	Apache-2.0 BSD Boost-1.0 CC0-1.0 CDLA-Permissive-2.0 ISC LGPL-2.1
-	MIT MPL-2.0 Unicode-3.0 ZLIB
+	Apache-2.0
+	Apache-2.0-with-LLVM-exceptions
+	BSD
+	Boost-1.0
+	CC0-1.0
+	CDLA-Permissive-2.0
+	ISC
+	LGPL-2.1
+	MIT
+	MPL-2.0
+	Unicode-3.0
+	ZLIB
 "
-# Dependent crate licenses (missioncenter)
-LICENSE+="
-	Apache-2.0 Apache-2.0-with-LLVM-exceptions Boost-1.0 CC0-1.0 MIT
-	Unicode-3.0 ZLIB
-"
+
 SLOT="0"
 KEYWORDS="~amd64"
 IUSE="debug"
@@ -507,8 +510,6 @@ BDEPEND="
 	${PYTHON_DEPS}
 "
 
-# rust does not use *FLAGS from make.conf, silence portage warning
-# update with proper path to binaries this crate installs, omit leading /
 QA_FLAGS_IGNORED="
 	usr/bin/missioncenter
 	usr/bin/missioncenter-magpie
@@ -530,26 +531,13 @@ src_prepare() {
 	rmdir subprojects/magpie/platform-linux/crates/app-rummage || die
 	mv "${WORKDIR}/app-detection-${APP_RUMMAGE_COMMIT}" subprojects/magpie/platform-linux/crates/app-rummage || die
 
-	# nvtop subproject + patches
-	pushd "${WORKDIR}/nvtop-${NVTOP_COMMIT}" >/dev/null || die
-
-	# just to be safe preserve the order defined in nvtop.json
-	local patch
-	while IFS='' read -r patch; do
-		# kinda dirty but nvtop-dont-require-ncurses.patch
-		# refuses to apply without fuzz
-		eapply --fuzz 3 -- "${patch}"
-	done < <(jq -r \
-		".patches | map(\"${S}/subprojects/magpie/platform-linux/3rdparty/nvtop/\" + .) | .[]" \
-		< "${S}/subprojects/magpie/platform-linux/3rdparty/nvtop/nvtop.json" \
-		|| die)
-
-	popd >/dev/null || die
-
+	# nvtop
+	# archive needs to go into this very specific build dir, then and only then
+	# subprojects/magpie/platform-linux/build.rs accepts it and handles unpack+patches
 	local nvtop_dest
-	nvtop_dest="${BUILD_DIR}/subprojects/magpie/src/$(usex debug debug release)/build/native"
+	nvtop_dest="${BUILD_DIR}/subprojects/magpie/src/$(usex debug debug release)/build/magpie-platform-linux/native"
 	mkdir -p "${nvtop_dest}" || die
-	mv "${WORKDIR}/nvtop-${NVTOP_COMMIT}" "${nvtop_dest}" || die
+	mv "${DISTDIR}/${P}-nvtop-${NVTOP_COMMIT::8}.tar.gz" "${nvtop_dest}/${NVTOP_COMMIT}.tar.gz" || die
 
 	default
 }
