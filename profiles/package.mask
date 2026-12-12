@@ -33,6 +33,11 @@
 
 #--- END OF EXAMPLES ---
 
+# Xarblu <xarblu@protonmail.com> (2026-12-13)
+# Proton-GE versions that are "bugged, do not use"
+~games-util/proton-ge-custom-bin-11.15
+~games-util/proton-ge-custom-bin-11.18
+
 # Xarblu <xarblu@protonmail.com> (2026-11-27)
 # Mangohud release candidates
 =games-util/mangohud-0.8.5_rc*
