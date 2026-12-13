@@ -9,6 +9,7 @@
     <remote-id type="github">CachyOS/proton-cachyos</remote-id>
   </upstream>
   <use>
+    <flag name="llvm">Install Proton built with the LLVM toolchain</flag>
     <flag name="ntsync">Install module/limit configs for NTSYNC</flag>
   </use>
 </pkgmetadata>
