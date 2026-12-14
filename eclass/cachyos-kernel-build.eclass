@@ -1063,14 +1063,22 @@ cachyos-kernel-build_pkg_pretend() {
 	# die instead of just masking/dropping USE
 	# to make extra sure users don't unknowingly lose
 	# access to their filesystem
-	if use bcachefs && [[ -z "${BCACHEFS_VER}" ]]; then
-		eerror "bcachefs is currently broken on kernel $(ver_cut 1-2)"
-		eerror "Failing early to make sure you know and don't lose access to your fs"
-		die "broken bcachefs"
-	fi
-
 	if use bcachefs; then
-		elog "This kernel will have support for bcachefs ${BCACHEFS_VER} built in"
+		if ver_test -ge 7.4_rc7; then
+			eerror ""
+			eerror "The experimental bcachefs kernel patches are deprecated!"
+			eerror "This failure is a loud warning to make sure you"
+			eerror "know to migrate to sys-fs/bcachefs-tools[modules]"
+			eerror "and will be removed in a later release!"
+			eerror ""
+			die "deprecated bcachefs patches"
+		elif [[ -z "${BCACHEFS_VER}" ]]; then
+			eerror "bcachefs is currently broken on kernel $(ver_cut 1-2)"
+			eerror "Failing early to make sure you know and don't lose access to your fs"
+			die "broken bcachefs"
+		else
+			elog "This kernel will have support for bcachefs ${BCACHEFS_VER} built in"
+		fi
 	fi
 
 	kernel-install_pkg_pretend
