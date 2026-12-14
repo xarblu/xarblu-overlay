@@ -365,7 +365,7 @@ pkg_setup() {
 			FRAME_POINTER
 			!DEBUG_INFO_REDUCED
 		"
-		[[ -z "${IGNORE_EXISTING_KMOD}" ]] && CONFIG_CHECK+="
+		[[ -z "${I_KNOW_WHAT_I_AM_DOING}" ]] && CONFIG_CHECK+="
 		    !BCACHEFS_FS
 		"
 		linux-mod-r1_pkg_setup
@@ -618,6 +618,7 @@ src_install() {
 
 pkg_postinst() {
 	udev_reload
+	use modules && linux-mod-r1_pkg_postinst
 }
 
 pkg_postrm() {

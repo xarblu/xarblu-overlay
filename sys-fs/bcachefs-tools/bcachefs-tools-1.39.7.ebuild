@@ -519,6 +519,7 @@ src_install() {
 
 pkg_postinst() {
 	udev_reload
+	use modules && linux-mod-r1_pkg_postinst
 }
 
 pkg_postrm() {
