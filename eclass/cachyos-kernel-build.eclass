@@ -1268,11 +1268,11 @@ cachyos-kernel-build_src_configure() {
 	# store effective full version string for symlink
 	printf -v KERNEL_EFFECTIVE_VERSION_STRING \
 		'%s.%s.%s%s%s' \
-		"$(grep '^VERSION =' "${makefile}" | sed -E -e 's/.*= ([^[:space:]]+)/\1/')" \
-		"$(grep '^PATCHLEVEL =' "${makefile}" | sed -E -e 's/.*= ([^[:space:]]+)/\1/')" \
-		"$(grep '^SUBLEVEL =' "${makefile}" | sed -E -e 's/.*= ([^[:space:]]+)/\1/')" \
-		"$(grep '^EXTRAVERSION =' "${makefile}" | sed -E -e 's/.*= ([^[:space:]]+)/\1/')" \
-		"$(grep '^CONFIG_LOCALVERSION=' "${config}" | sed -E -e 's/.*="([^[:space:]]+)"/\1/')"
+		"$(grep -E '^VERSION = [^[:space:]]+' "${makefile}" | sed -E -e 's/.*= ([^[:space:]]+)/\1/')" \
+		"$(grep -E '^PATCHLEVEL = [^[:space:]]+' "${makefile}" | sed -E -e 's/.*= ([^[:space:]]+)/\1/')" \
+		"$(grep -E '^SUBLEVEL = [^[:space:]]+' "${makefile}" | sed -E -e 's/.*= ([^[:space:]]+)/\1/')" \
+		"$(grep -E '^EXTRAVERSION = [^[:space:]]+' "${makefile}" | sed -E -e 's/.*= ([^[:space:]]+)/\1/')" \
+		"$(grep -E '^CONFIG_LOCALVERSION="[^[:space:]]+"' "${config}" | sed -E -e 's/.*="([^[:space:]]+)"/\1/')"
 
 	einfo "Effective version string: ${KERNEL_EFFECTIVE_VERSION_STRING}"
 }
