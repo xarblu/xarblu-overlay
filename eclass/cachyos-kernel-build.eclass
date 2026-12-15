@@ -71,6 +71,7 @@
 # @ECLASS_VARIABLE: BCACHEFS_VER
 # @PRE_INHERIT
 # @DEFAULT_UNSET
+# @DEPRECATED: removed
 # @DESCRIPTION:
 # Bcachefs patch version from
 # https://github.com/xarblu/bcachefs-patches
