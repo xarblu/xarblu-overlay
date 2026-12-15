@@ -157,6 +157,13 @@ _CACHYOS_KERNEL_BUILD_ECLASS=1
 # additional version added by
 # a _p* suffix
 
+# @ECLASS_VARIABLE: KERNEL_EFFECTIVE_VERSION_STRING
+# @INTERNAL
+# @DESCRIPTION:
+# Set to the effective kernel version string
+# after configuring in cachyos-kernel-build_src_configure.
+# Unset before that phase.
+
 # Parse Kernel version vars from PV
 # KERNEL_BASE  - base linux version
 # KERNEL_RC    - release candidate patch target
@@ -259,7 +266,7 @@ HOMEPAGE="
 	https://www.kernel.org/
 "
 
-IUSE="bcachefs cfi clang debug lto rust scx ${CACHY_FLAVOURS/cachyos/+cachyos}"
+IUSE="bcachefs cfi clang debug lto rust scx symlink ${CACHY_FLAVOURS/cachyos/+cachyos}"
 REQUIRED_USE="
 	^^ ( ${CACHY_FLAVOURS} )
 	bcachefs? ( rust )
@@ -1246,6 +1253,20 @@ cachyos-kernel-build_src_configure() {
 	cachy_verify_kconfig "${check_configs_warn[@]}"
 	cachy_verify_kconfig "${check_configs_fatal[@]}" || die "Could not set all configs requested via USE-flags"
 	einfo "All config snippets applied correctly!"
+
+	local makefile config
+	makefile="${S}/Makefile"
+	config="${WORKDIR}/modprep/.config"
+	# store effective full version string for symlink
+	printf -v KERNEL_EFFECTIVE_VERSION_STRING \
+		'%s.%s.%s%s%s' \
+		"$(grep '^VERSION =' "${makefile}" | sed -E -e 's/.*= ([^[:space:]]+)/\1/')" \
+		"$(grep '^PATCHLEVEL =' "${makefile}" | sed -E -e 's/.*= ([^[:space:]]+)/\1/')" \
+		"$(grep '^SUBLEVEL =' "${makefile}" | sed -E -e 's/.*= ([^[:space:]]+)/\1/')" \
+		"$(grep '^EXTRAVERSION =' "${makefile}" | sed -E -e 's/.*= ([^[:space:]]+)/\1/')" \
+		"$(grep '^CONFIG_LOCALVERSION=' "${config}" | sed -E -e 's/.*="([^[:space:]]+)"/\1/')"
+
+	einfo "Effective version string: ${KERNEL_EFFECTIVE_VERSION_STRING}"
 }
 
 cachyos-kernel-build_pkg_postinst() {
@@ -1259,6 +1280,18 @@ cachyos-kernel-build_pkg_postinst() {
 	if has_version media-video/v4l2loopback; then
 		elog "v4l2loopback is included in ${CATEGORY}/${PN} - no need for media-video/v4l2loopback"
 	fi
+
+	# opt-in forced-symlink logic adapted from kernel-2.eclass, because
+	# dist-kernel's "smart" version often leaves the link untouched
+	if use symlink; then
+		if [[ -e "${EROOT}/usr/src/linux" && ! -L "${EROOT}/usr/src/linux" ]] ; then
+			die "${EROOT}/usr/src/linux exists and is not a symlink"
+		fi
+
+		elog "Forcefully updating /usr/src/linux symlink due to USE=symlink"
+		ln -snf "linux-${KERNEL_EFFECTIVE_VERSION_STRING}" "${EROOT}/usr/src/linux" || die
+	fi
+
 }
 
 fi
