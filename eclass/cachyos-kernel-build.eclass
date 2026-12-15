@@ -1072,12 +1072,19 @@ cachyos-kernel-build_pkg_pretend() {
 	# to make extra sure users don't unknowingly lose
 	# access to their filesystem
 	if use bcachefs; then
-		if ver_test -ge 7.4_rc7; then
+		local deprecated=0
+		if [[ "${PV}" == 7.3* ]] && ver_test -ge 7.3.9; then
+			deprecated=1
+		elif [[ "${PV}" == 7.4* ]] && ver_test -ge 7.4_rc7; then
+			deprecated=1
+		fi
+
+		if (( deprecated )); then
 			eerror ""
 			eerror "The experimental bcachefs kernel patches are deprecated!"
 			eerror "This failure is a loud warning to make sure you"
 			eerror "know to migrate to sys-fs/bcachefs-tools[modules]"
-			eerror "and will be removed in a later release!"
+			eerror "and will be removed in a future release!"
 			eerror ""
 			die "deprecated bcachefs patches"
 		elif [[ -z "${BCACHEFS_VER}" ]]; then
