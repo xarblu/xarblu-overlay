@@ -1130,16 +1130,16 @@ cachyos-kernel-build_pkg_setup() {
 	fi
 
 	einfo "Effective toolchain:"
-	einfo "AS: ${AS}"
-	einfo "CC: ${CC}"
-	einfo "LD: ${LD}"
-	einfo "AR: ${AR}"
-	einfo "NM: ${NM}"
-	einfo "STRIP: ${STRIP}"
-	einfo "OBJCOPY: ${OBJCOPY}"
-	einfo "OBJDUMP: ${OBJDUMP}"
-	einfo "READELF: ${READELF}"
-	einfo "RUSTC: ${RUSTC}"
+	einfo "  AS: ${AS}"
+	einfo "  CC: ${CC}"
+	einfo "  LD: ${LD}"
+	einfo "  AR: ${AR}"
+	einfo "  NM: ${NM}"
+	einfo "  STRIP: ${STRIP}"
+	einfo "  OBJCOPY: ${OBJCOPY}"
+	einfo "  OBJDUMP: ${OBJDUMP}"
+	einfo "  READELF: ${READELF}"
+	einfo "  RUSTC: ${RUSTC}"
 
 	kernel-build_pkg_setup
 }
