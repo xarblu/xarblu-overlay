@@ -284,6 +284,9 @@ REQUIRED_USE+="
 	rust? ( lto? ( !debug !scx ) )
 "
 
+# CONFIG_SCHED_ALT and CONFIG_SCHED_CLASS_EXT are mutually exclusive
+[[ "${IUSE}" == *bmq* ]] && REQUIRED_USE+=" ?? ( bmq scx )"
+
 # @ECLASS_VARIABLE: BINDGEN_DEPEND
 # @INTERNAL
 # @DESCRIPTION:
