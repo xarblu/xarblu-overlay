@@ -20,6 +20,7 @@ SLOT="0"
 KEYWORDS="~amd64"
 
 DEPEND="
+	dev-python/pydantic[${PYTHON_USEDEP}]
 	dev-python/requests[${PYTHON_USEDEP}]
 	dev-python/tqdm[${PYTHON_USEDEP}]
 "
