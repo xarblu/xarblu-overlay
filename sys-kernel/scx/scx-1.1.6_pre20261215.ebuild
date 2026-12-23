@@ -746,7 +746,7 @@ LLVM_COMPAT=( {22..23} )
 RUST_MIN_VER="1.95.0"
 RUST_NEEDS_LLVM=1
 
-inherit cargo llvm-r2 linux-info systemd
+inherit cargo llvm-r2 linux-info systemd optfeature
 
 DESCRIPTION="sched_ext schedulers and tools"
 HOMEPAGE="https://github.com/sched-ext/scx"
@@ -798,7 +798,6 @@ BDEPEND="
 		llvm-core/clang:${LLVM_SLOT}=[llvm_targets_BPF(-)]
 	')
 "
-PDEPEND="sys-kernel/scx-loader"
 
 CONFIG_CHECK="
 	~BPF
@@ -972,4 +971,8 @@ src_install() {
 	done
 
 	${shopt}
+}
+
+pkg_postinst() {
+	optfeature "manage scx schedulers via DBUS" "sys-kernel/scx-loader"
 }
