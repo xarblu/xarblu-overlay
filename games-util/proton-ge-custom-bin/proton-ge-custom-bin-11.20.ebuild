@@ -26,6 +26,6 @@ KEYWORDS="-* ~amd64 ~arm64"
 
 PROTON_TAR_PREFIX="${MY_PN}"
 PROTON_INST_NAME="${PN%-bin}-portage"
-PROTON_USER_SETTINGS="${FILESDIR}/user_settings.py"
+PROTON_USER_SETTINGS="${FILESDIR}/user_settings.py-r1"
 
 inherit proton
