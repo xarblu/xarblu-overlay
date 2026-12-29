@@ -111,32 +111,31 @@ gentoo_license() {
 	done
 }
 
-font_vars() {
+setup_globals() {
 	local base_uri="https://github.com/ryanoasis/nerd-fonts/releases/download/v${PV}"
 	local font name license
 	for font in "${FONTS[@]}"; do
 		name="${font%:*}"
 		license="${font#*:}"
-		FONT_SRC_URI+=" ${name,,}? ( ${base_uri}/${name}.tar.xz -> ${PN}-${name}-${PV}.tar.xz )"
-		FONT_LICENSE+=" ${name,,}? ( $(gentoo_license "${license}") )"
-		FONT_IUSE+=" ${name,,}"
+		SRC_URI+=" ${name,,}? ( ${base_uri}/${name}.tar.xz -> ${PN}-${name}-${PV}.tar.xz )"
+		LICENSE+=" ${name,,}? ( $(gentoo_license "${license}") )"
+		IUSE_FONT_NAMES+=( "${name,,}" )
 	done
 }
-font_vars
+setup_globals
+unset -f setup_globals gentoo_license
 
 DESCRIPTION="Nerd Fonts is a project that patches fonts with a high number of glyphs"
 HOMEPAGE="https://www.nerdfonts.com/"
 
-SRC_URI="${FONT_SRC_URI}"
 S="${WORKDIR}"
 FONT_S="${S}"
 
-LICENSE="${FONT_LICENSE}"
-IUSE="${FONT_IUSE}"
-REQUIRED_USE="|| ( ${FONT_IUSE} )"
-
 SLOT="0"
 KEYWORDS="~amd64 ~x86"
+
+IUSE="${IUSE_FONT_NAMES[*]/nerdfontssymbolsonly/+nerdfontssymbolsonly}"
+REQUIRED_USE="|| ( ${IUSE_FONT_NAMES[*]} )"
 
 approx_fonts_disk_reqs() {
 	# all fonts combined need ~8500 MiB
@@ -145,7 +144,7 @@ approx_fonts_disk_reqs() {
 	local avgsize font fontcount
 	avgsize=$(( 8500 / ${#FONTS[@]} ))
 	fontcount=0
-	for font in ${FONT_IUSE}; do
+	for font in "${IUSE_FONT_NAMES[@]}"; do
 		use "${font}" && (( fontcount++ ))
 	done
 	echo "$(( avgsize * fontcount ))M"
