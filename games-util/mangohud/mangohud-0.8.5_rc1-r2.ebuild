@@ -272,7 +272,7 @@ multilib_src_configure() {
 
 multilib_src_install_all() {
 	# Gentoo FHS
-	dodoc "${ED}"/usr/share/doc/mangohud/* || die
+	dodoc "${ED}"/usr/share/doc/mangohud/*
 	rm -r "${ED}"/usr/share/doc/mangohud || die
 
 	systemd_douserunit "${ED}"/usr/share/systemd/user/*
