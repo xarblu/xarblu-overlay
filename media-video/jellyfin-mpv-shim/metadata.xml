@@ -11,7 +11,7 @@
 	</upstream>
 	<use>
 		<flag name="discord">Enable Discord Rich Presence support</flag>
-		<flag name="systray">Enable systray support</flag>
 		<flag name="shaders">Install the default shader pack</flag>
+		<flag name="systray">Enable systray support</flag>
 	</use>
 </pkgmetadata>
