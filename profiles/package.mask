@@ -41,9 +41,3 @@
 # Xarblu <xarblu@protonmail.com> (2026-11-27)
 # Mangohud release candidates
 =games-util/mangohud-0.8.5_rc*
-
-# Xarblu <xarblu@protonmail.com> (2026-06-01)
-# "Development paused indefinitely"
-# Upstream recommends using
-# app-admin/bitwarden-desktop-bin instead
-app-admin/goldwarden
