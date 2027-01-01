@@ -509,9 +509,11 @@ src_compile() {
 
 	local shell
 	for shell in bash fish zsh; do
-		sysroot_try_run_prefixed topgrade --gen-completion "${shell}" > "${T}/${shell}.completion" || die
+		sysroot_try_run_prefixed "$(cargo_target_dir)/topgrade" \
+			--gen-completion "${shell}" > "${T}/${shell}.completion" || die
 	done
-	sysroot_try_run_prefixed topgrade --gen-manpage > "${T}/manpage.1" || die
+	sysroot_try_run_prefixed "$(cargo_target_dir)/topgrade" \
+		--gen-manpage > "${T}/manpage.1" || die
 }
 
 src_install() {
