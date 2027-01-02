@@ -299,8 +299,10 @@ multilib_src_install_all() {
 	dodoc "${ED}"/usr/share/doc/mangohud/*
 	rm -r "${ED}"/usr/share/doc/mangohud || die
 
-	systemd_douserunit "${ED}"/usr/share/systemd/user/*
-	rm -r "${ED}"/usr/share/systemd || die
+	if use systemd; then
+		systemd_douserunit "${ED}"/usr/share/systemd/user/*
+		rm -r "${ED}"/usr/share/systemd || die
+	fi
 
 	einstalldocs
 }
